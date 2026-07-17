@@ -1,0 +1,80 @@
+The Loan Origination System (LOS) is a centralized web-based solution designed for processing loan applications efficiently. It supports various modules such as Retail and Corporate, ensuring uniform guidelines across the bank and streamlined electronic workflow.
+
+Users input loan application details, and the system automatically retrieves relevant data like interest rates, margins, and product guidelines. It also generates reports such as Credit Score Sheets, Process Notes, and Sanction Letters.
+
+Every customer is assigned a unique Customer ID, a prerequisite for any banking relationship. Customer details are captured and maintained in the Customer Master.
+
+Actors
+Customer
+Bank Officer
+Actions
+Customer: Submits a completed loan application with required documents.
+
+Bank Officer: Enters customer details into LOS to create a Customer ID.
+
+Preconditions
+Receipt of a completed loan application and required documents from the customer.
+
+Post Conditions
+Customer ID is created, enabling the Bank Officer to capture loan details in LOS.
+
+Workflow
+Customer inquires about loan processes at a bank branch.
+Bank Officer explains loan products and document requirements.
+Customer submits the loan application and documents.
+Bank Officer verifies documents and requests corrections if needed.
+Upon verification, issues an acknowledgment and initiates Customer ID creation.
+Captures customer details in LOS under Personal, Communication, Employment, and Income & Expenses tabs.
+Personal Details
+First Name
+Middle Name
+Last Name
+Father Name
+Date of Birth
+Gender
+Pan No
+Passport Details
+Marital Status
+No of Dependents
+Age of Dependents
+Nationality
+Residential Status
+Religion
+Educational Qualification
+Earning Member in Family
+Length of Relationship with Bank
+Existing Borrower Status
+Staff
+Account No
+Deposits with Bank
+Communication Details
+Current Address
+Current Residence Ownership
+Living Duration in Current Residence
+Permanent Address
+Mobile No
+Landline No
+Email ID
+Employment Details
+Occupation
+Name of the Company
+Address of the Company
+Designation
+Department
+Employee No
+Office Phone No
+Ext
+Fax
+Years in Current Company
+Previous Employment History
+Total Length of Service
+Income & Expenses Details
+Monthly Income
+Other Income
+Monthly Expenses
+Savings
+EMI Payment
+Stability of Income
+After capturing details, the Bank Officer saves the record to create the Customer ID, enabling further loan processing.
+
+Note: Existing customer details can be fetched from the Core Banking System (CBS) using their Customer ID.
