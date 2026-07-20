@@ -1,5 +1,6 @@
-const CUSTOMER_API_BASE = "/api/customers";
-const COAPPLICANT_API_BASE = "/api/co-applicants";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "https://dui-robinson-towns-appears.trycloudflare.com").replace(/\/$/, "");
+const CUSTOMER_API_BASE = `${API_BASE_URL}/api/customers`;
+const COAPPLICANT_API_BASE = `${API_BASE_URL}/api/co-applicants`;
 
 const handleResponse = async (response) => {
   const text = await response.text();
