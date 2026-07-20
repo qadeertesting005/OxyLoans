@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Component styles used by the co-applicant UI (kept small and Tailwind-friendly)
+   These map older classnames (card, form-card, field, banner, etc.) to
+   Tailwind utility equivalents so the UI renders consistently. */
+
+.card {
+  @apply bg-white rounded-lg border border-slate-200 shadow-sm p-4;
+}
+.form-card {
+  @apply max-w-full;
+}
+
+.applicant-type-row {
+  @apply flex gap-2 flex-wrap mb-3;
+}
+.type-pill {
+  @apply px-3 py-2 border rounded-md bg-white text-sm text-slate-700 hover:shadow-sm transition;
+}
+.type-pill.active {
+  @apply bg-[#0F2A43] text-white;
+}
+
+.stepper {
+  @apply flex gap-2 items-center my-3 flex-wrap;
+}
+.step {
+  @apply px-2 py-1 rounded-md text-sm text-slate-600 cursor-pointer;
+}
+.step.active {
+  @apply bg-[#0F2A43] text-white;
+}
+.step.complete {
+  @apply text-slate-400;
+}
+
+.banner {
+  @apply p-3 rounded-md mb-3 text-sm;
+}
+.banner-success { @apply bg-emerald-50 border border-emerald-100 text-emerald-700; }
+.banner-error { @apply bg-rose-50 border border-rose-100 text-rose-700; }
+
+.field-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-3;
+}
+.field {
+  @apply flex flex-col gap-1;
+}
+.field label { @apply text-sm font-medium text-slate-600; }
+.field input, .field select, .field textarea {
+  @apply border border-slate-300 rounded-md px-3 py-2 text-sm;
+}
+.field.has-error input, .field.has-error select, .field.has-error textarea {
+  @apply border-rose-500;
+}
+.error-text { @apply text-rose-600 text-xs; }
+
+.btn { @apply rounded-md px-3 py-2 text-sm; }
+.btn-primary { @apply bg-[#0F2A43] text-white hover:bg-[#16385a]; }
+.btn-ghost { @apply bg-transparent border border-slate-200; }
+
+.list-section { @apply border rounded-md p-3 bg-slate-50; }
+.list-header { @apply flex items-center justify-between mb-3; }
+.count-tag { @apply bg-white border rounded-full px-2 py-0.5 text-xs; }
+.applicant-row { @apply flex items-center justify-between gap-3 border-b py-2; }
+.badge { @apply inline-block rounded-full px-2 py-0.5 text-xs font-semibold mr-2; }
+.badge-CO_APPLICANT { @apply bg-emerald-100 text-emerald-800; }
+.badge-CO_OBLIGANT { @apply bg-amber-100 text-amber-800; }
+.badge-GUARANTOR { @apply bg-sky-100 text-sky-800; }
+
