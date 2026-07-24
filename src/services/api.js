@@ -1,6 +1,11 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "https://dui-robinson-towns-appears.trycloudflare.com").replace(/\/$/, "");
+// By default the Spring Boot API runs on port 9878 on the same machine/LAN host
+// serving this Vite application.  VITE_API_BASE_URL can still override this
+// for a deployed environment.
+const localApiBaseUrl = `${window.location.protocol}//${window.location.hostname}:9878`;
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || localApiBaseUrl).replace(/\/$/, "");
 const CUSTOMER_API_BASE = `${API_BASE_URL}/api/customers`;
 const COAPPLICANT_API_BASE = `${API_BASE_URL}/api/co-applicants`;
+const LOAN_APPLICATION_API_BASE = `${API_BASE_URL}/api/loan-applications`;
 
 const handleResponse = async (response) => {
   const text = await response.text();
@@ -85,4 +90,12 @@ export const coApplicantApi = {
     });
     return handleResponse(response);
   },
+};
+
+export const loanApplicationApi = {
+  products: async () => handleResponse(await fetch(`${API_BASE_URL}/api/loan-products`)),
+  create: async (payload) => handleResponse(await fetch(LOAN_APPLICATION_API_BASE, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+  })),
+  getByCustomer: async (customerId) => handleResponse(await fetch(`${CUSTOMER_API_BASE}/${encodeURIComponent(customerId)}/loan-applications`)),
 };
