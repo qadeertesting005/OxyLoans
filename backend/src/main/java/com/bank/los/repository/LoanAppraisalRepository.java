@@ -1,0 +1,1 @@
+package com.bank.los.repository; import com.bank.los.entity.LoanAppraisal; import org.springframework.data.jpa.repository.JpaRepository; import java.util.Optional; public interface LoanAppraisalRepository extends JpaRepository<LoanAppraisal,Long>{ Optional<LoanAppraisal> findByLoanApplicationId(Long loanApplicationId); }
